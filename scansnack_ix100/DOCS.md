@@ -68,7 +68,8 @@ restart the app.
    already in the feeder before the app found the scanner is picked up on its own.
 3. Insert the next sheet within `page_wait` seconds. Repeat for as many pages as you need.
 4. Finish the batch in one of three ways:
-   - press **Scan** on the scanner once;
+   - press **Scan** on the scanner once (also while a page is still being scanned; that page is
+     kept);
    - wait `page_wait` seconds without inserting a sheet;
    - close the scanner lid / switch the scanner off.
 5. The pages scanned so far are written as one PDF and the app returns to *Ready*.

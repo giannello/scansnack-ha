@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.5 - 2026-12-08
+
+### Fixed
+
+- Pressing **Scan** while a page is still being scanned now finishes the batch after that page. Before,
+  such a press was lost and the batch only ended at the page wait. This relies on the scanner keeping
+  the press in its status until it is read, which still needs confirmation on a real scanner; if the
+  press is lost, press **Scan** again while the log waits for the next sheet.
+
 ## 0.1.4 - 2026-12-08
 
 ### Added
