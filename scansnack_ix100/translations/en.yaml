@@ -1,0 +1,25 @@
+configuration:
+  output_dir:
+    name: Output folder
+    description: Folder for the PDFs. Keep it inside /share, /media, /config or /data.
+  scanner_ip:
+    name: Scanner IP address
+    description: Optional. Set this when automatic discovery does not find the iX100.
+  mode:
+    name: Colour mode
+    description: auto keeps colour pages in colour and converts pages without colour to grayscale.
+  page_wait:
+    name: Page wait (seconds)
+    description: How long to wait for the next sheet before the batch is finished.
+  identity_file:
+    name: Identity file
+    description: Paired-host identity from the computer that paired the scanner.
+  host_id:
+    name: Host ID
+    description: Optional. Paired host ID (hex) from ix100.json; written to the identity file when it is missing.
+  host_mac:
+    name: Host MAC address
+    description: Optional. Paired host MAC (hex) from ix100.json; the auth key is derived from it.
+  host_port:
+    name: Host UDP port
+    description: UDP port for scanner notifications, from ix100.json (55265 when absent).

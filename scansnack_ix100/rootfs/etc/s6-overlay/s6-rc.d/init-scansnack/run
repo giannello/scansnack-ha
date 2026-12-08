@@ -1,0 +1,22 @@
+#!/command/with-contenv bashio
+set -e
+
+output_dir=$(bashio::config 'output_dir')
+identity_file=$(bashio::config 'identity_file')
+
+bashio::log.info "ScanSnack iX100 $(bashio::app.version)"
+bashio::log.info "Output folder: ${output_dir}"
+
+if [[ "${output_dir}" != /share/* && "${output_dir}" != /media/* && "${output_dir}" != /config/* && "${output_dir}" != /data/* ]]; then
+  bashio::log.warning "The output folder is not inside /share, /media, /config or /data; it disappears with the container."
+fi
+
+mkdir -p "${output_dir}"
+
+if [[ -f "${identity_file}" ]]; then
+  bashio::log.info "Using the paired-host identity at ${identity_file}."
+elif bashio::config.has_value 'host_id' && bashio::config.has_value 'host_mac'; then
+  bashio::log.info "The paired-host identity from host_id/host_mac will be written to ${identity_file}."
+else
+  bashio::log.warning "No paired-host identity yet. Paste host_id and host_mac in the configuration, or copy ix100.json to ${identity_file}."
+fi

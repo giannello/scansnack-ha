@@ -1,0 +1,96 @@
+name: Build app image
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scansnack_ix100/config.yaml"
+      - "scansnack_ix100/Dockerfile"
+      - "scansnack_ix100/rootfs/**"
+      - ".github/workflows/image.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    name: Prepare
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Read the app version
+        id: version
+        run: |
+          version=$(sed -n 's/^version: *"\?\([^"]*\)"\?/\1/p' scansnack_ix100/config.yaml)
+          test -n "${version}"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare the build matrix
+        id: matrix
+        uses: home-assistant/builder/actions/prepare-multi-arch-matrix@2026.09.0
+        with:
+          architectures: '["aarch64", "amd64"]'
+          image-name: scansnack-ix100
+          registry-prefix: ghcr.io/giannello
+
+  build:
+    name: Build ${{ matrix.arch }}
+    needs: prepare
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build the image
+        uses: home-assistant/builder/actions/build-image@2026.09.0
+        with:
+          arch: ${{ matrix.arch }}
+          container-registry-password: ${{ secrets.GITHUB_TOKEN }}
+          context: ./scansnack_ix100
+          image: ${{ matrix.image }}
+          image-tags: |
+            ${{ needs.prepare.outputs.version }}
+            latest
+          labels: |
+            io.hass.type=app
+            io.hass.name=ScanSnack iX100
+            io.hass.description=Scan a Fujitsu ScanSnap iX100 over Wi-Fi and save each batch as one PDF
+            io.hass.url=https://github.com/giannello/scansnack-ha
+          push: true
+          version: ${{ needs.prepare.outputs.version }}
+          cosign: false
+
+  manifest:
+    name: Publish the multi-arch manifest
+    needs: [prepare, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Publish the manifest
+        uses: home-assistant/builder/actions/publish-multi-arch-manifest@2026.09.0
+        with:
+          architectures: '["aarch64", "amd64"]'
+          container-registry-password: ${{ secrets.GITHUB_TOKEN }}
+          image-name: scansnack-ix100
+          image-tags: |
+            ${{ needs.prepare.outputs.version }}
+            latest
+          registry-prefix: ghcr.io/giannello
+          cosign: false
