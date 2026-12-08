@@ -64,7 +64,8 @@ restart the app.
 ## Scanning
 
 1. Power on the iX100 and open the feeder.
-2. Insert the first sheet. The batch starts and the sheet is pulled in and scanned.
+2. Insert the first sheet. The batch starts and the sheet is pulled in and scanned. A sheet that was
+   already in the feeder before the app found the scanner is picked up on its own.
 3. Insert the next sheet within `page_wait` seconds. Repeat for as many pages as you need.
 4. Finish the batch in one of three ways:
    - press **Scan** on the scanner once;
@@ -72,25 +73,27 @@ restart the app.
    - close the scanner lid / switch the scanner off.
 5. The pages scanned so far are written as one PDF and the app returns to *Ready*.
 
-Paper that was already in the feeder when the app started is not treated as a new batch; press
-**Scan** to start, or remove and reinsert the sheet. This avoids scanning the same sheet twice after
-a restart.
+If a sheet is already in the feeder when the app connects to the scanner (for example you loaded it
+before switching the scanner on), the app starts the batch by itself and logs `Paper loaded: starting a
+batch.`. Paper that is still loaded when a batch ends does not start again by itself; press **Scan** or
+remove and reinsert the sheet.
 
 The log follows the batch step by step, which is the quickest way to check the setup:
 
 ```text
 Found iX100-AF1HC14505 (ScanSnap iX100) at 192.168.178.36.
-Ready: insert paper or press Scan (paper absent).
-Scan button: starting a batch.
+Paper loaded: starting a batch.
 Page 1: color
 Page 2: grayscale
 No next sheet within 20 s: finishing the batch.
 Saved 2 page(s) → /share/scans/scan-2026-12-08_14.31.05.pdf
 ```
 
-Instead of the timeout line you will see `Scan button: finishing the batch.` or `Scanner switched off
-or lid closed: finishing the batch.`. If none of these lines appears after a Scan press or after
-closing the lid, the scanner's notification did not reach the app; see *Troubleshooting*.
+A batch started from the feeder by inserting a sheet instead logs `Ready: insert paper or press Scan
+(paper absent).` followed by the first `Page 1:` line. Instead of the timeout line you will see
+`Scan button: finishing the batch.` or `Scanner switched off or lid closed: finishing the batch.`. If
+none of these lines appears after a Scan press or after closing the lid, the scanner's notification did
+not reach the app; see *Troubleshooting*.
 
 This experimental version also writes diagnostic lines: `Listening for scanner notices on UDP …` and
 `Scanner notice: event 0x.., counter …` for every notice the scanner sends. They are normal and are

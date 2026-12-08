@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.4 - 2026-12-08
+
+### Added
+
+- A sheet that is already in the feeder when the app connects to the scanner now starts the batch on
+  its own, so you can load the paper before switching the scanner on. The log says
+  `Paper loaded: starting a batch.` Paper that is still loaded when a batch ends still waits for
+  **Scan**, so the last page is not fed twice.
+
 ## 0.1.3 - 2026-12-08
 
 ### Fixed
