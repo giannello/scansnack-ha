@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2 - 2026-12-08
+
+### Changed
+
+- The log now shows the UDP notification ports the app listens on, every scanner notice it receives
+  (with the event code), and the C2 status while it waits for the next sheet. This is a diagnostic build
+  for the Scan button, which currently finishes a batch only when the app is idle.
+
 ## 0.1.1 - 2026-12-08
 
 ### Changed
