@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 - 2026-12-08
+
+### Changed
+
+- The app log now says which scanner was found, when the Scan button starts or finishes a batch, when
+  closing the lid or switching the scanner off ends a batch, and when the page-wait timeout finishes
+  it. This is meant to make the first setup on the Raspberry Pi easy to check.
+
 ## 0.1.0 - 2026-12-08
 
 ### Added

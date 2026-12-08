@@ -76,6 +76,22 @@ Paper that was already in the feeder when the app started is not treated as a ne
 **Scan** to start, or remove and reinsert the sheet. This avoids scanning the same sheet twice after
 a restart.
 
+The log follows the batch step by step, which is the quickest way to check the setup:
+
+```text
+Found iX100-AF1HC14505 (ScanSnap iX100) at 192.168.178.36.
+Ready: insert paper or press Scan (paper absent).
+Scan button: starting a batch.
+Page 1: color
+Page 2: grayscale
+No next sheet within 20 s: finishing the batch.
+Saved 2 page(s) → /share/scans/scan-2026-12-08_14.31.05.pdf
+```
+
+Instead of the timeout line you will see `Scan button: finishing the batch.` or `Scanner switched off
+or lid closed: finishing the batch.`. If none of these lines appears after a Scan press or after
+closing the lid, the scanner's notification did not reach the app; see *Troubleshooting*.
+
 If a batch is stopped from Home Assistant (app stop or restart), the pages collected so far are
 saved before the app exits.
 
