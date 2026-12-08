@@ -31,7 +31,8 @@ and every batch lands as a single PDF in a folder on your Home Assistant machine
    `/addon_configs/scansnack_ix100/ix100.json`.
 3. Start the app. Logs show `Ready: insert paper or press Scan`.
 
-The first releases are built on the device. Published images will follow after hardware validation.
+The app is published as a multi-architecture image (`ghcr.io/giannello/scansnack-ix100`), so
+installs pull a ready image instead of building on the Pi.
 
 ## Documentation
 

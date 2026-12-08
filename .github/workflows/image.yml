@@ -23,7 +23,7 @@ jobs:
       version: ${{ steps.version.outputs.version }}
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Read the app version
         id: version
@@ -52,7 +52,7 @@ jobs:
       matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
@@ -72,6 +72,7 @@ jobs:
             io.hass.description=Scan a Fujitsu ScanSnap iX100 over Wi-Fi and save each batch as one PDF
             io.hass.url=https://github.com/giannello/scansnack-ha
           push: true
+          skip-existing: ${{ needs.prepare.outputs.version }}
           version: ${{ needs.prepare.outputs.version }}
           cosign: false
 
@@ -93,4 +94,5 @@ jobs:
             ${{ needs.prepare.outputs.version }}
             latest
           registry-prefix: ghcr.io/giannello
+          skip-existing: ${{ needs.prepare.outputs.version }}
           cosign: false

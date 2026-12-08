@@ -6,6 +6,7 @@ url: https://github.com/giannello/scansnack-ha
 arch:
   - aarch64
   - amd64
+image: ghcr.io/giannello/scansnack-ix100
 init: false
 host_network: true
 startup: application
