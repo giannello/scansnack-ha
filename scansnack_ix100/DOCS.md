@@ -92,9 +92,9 @@ Instead of the timeout line you will see `Scan button: finishing the batch.` or 
 or lid closed: finishing the batch.`. If none of these lines appears after a Scan press or after
 closing the lid, the scanner's notification did not reach the app; see *Troubleshooting*.
 
-This experimental version also writes diagnostic lines: `Listening for scanner notices on UDP …`,
-`Scanner notice: event 0x.., counter …` for every notice the scanner sends, and `C2 status: …` while
-it waits for the next sheet. They are normal and are safe to include when reporting a problem.
+This experimental version also writes diagnostic lines: `Listening for scanner notices on UDP …` and
+`Scanner notice: event 0x.., counter …` for every notice the scanner sends. They are normal and are
+safe to include when reporting a problem.
 
 If a batch is stopped from Home Assistant (app stop or restart), the pages collected so far are
 saved before the app exits.

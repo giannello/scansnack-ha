@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.3 - 2026-12-08
+
+### Fixed
+
+- Pressing **Scan** while the app waits for the next sheet now finishes the batch and saves the pages.
+  The scanner does not send a notification for that press; the app reads it from the scanner status
+  instead. Before, the batch ended only at the page wait.
+
+### Changed
+
+- The log no longer prints the scanner status while it waits for the next sheet.
+
 ## 0.1.2 - 2026-12-08
 
 ### Changed
