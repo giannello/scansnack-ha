@@ -53,6 +53,7 @@ block broadcasts will break discovery; set `scanner_ip` in that case.
 | `scanner_ip` | *(empty)* | IP address of the iX100. Leave empty to discover it with a UDP broadcast. Set it when discovery is unreliable or the scanner has a fixed address. |
 | `mode` | `auto` | `auto` keeps pages with colour content in colour and converts the others to grayscale. `color` and `gray` force one mode. |
 | `page_wait` | `20` | Seconds to wait for the next sheet after a page before the batch is finished. Lower it to finish faster, raise it for slow feeding. Range 1–600. |
+| `poll_interval` | `30` | Seconds between discovery/connection attempts while the scanner is off or unreachable. Range 1–3600. |
 | `identity_file` | `/config/ix100.json` | Paired-host identity. `/config` is the app configuration folder, available on the host as `/addon_configs/scansnack_ix100/`. |
 | `host_id` | *(empty)* | Paired host ID in hex. Used together with `host_mac` to create `identity_file` when it does not exist. |
 | `host_mac` | *(empty)* | Paired host MAC in hex. The scanner derives the auth key from this MAC. |
