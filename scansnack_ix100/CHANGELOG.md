@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.6 - 2026-12-09
+
+### Fixed
+
+- Pressing **Scan** while a page is being scanned no longer shows `Scan stopped: medium error 0x20`.
+  The scanner stops that page at once and reports its stop condition; the app now treats it as your
+  stop, keeps the pages it had already read, and ends the batch. If the stopped sheet is left in the
+  feeder, remove it before scanning again, otherwise the next page reports a paper jam.
+
 ## 0.1.5 - 2026-12-08
 
 ### Fixed

@@ -69,7 +69,7 @@ restart the app.
 3. Insert the next sheet within `page_wait` seconds. Repeat for as many pages as you need.
 4. Finish the batch in one of three ways:
    - press **Scan** on the scanner once (also while a page is still being scanned; that page is
-     kept);
+     kept, but the scanner stops its transport, so remove the sheet if it stays in the feeder);
    - wait `page_wait` seconds without inserting a sheet;
    - close the scanner lid / switch the scanner off.
 5. The pages scanned so far are written as one PDF and the app returns to *Ready*.
@@ -141,6 +141,11 @@ time.
 : The button notification arrives on UDP 53220/55265. Confirm `host_network: true` (it is set by
 this app), that the Pi's firewall does not block UDP, and that the identity belongs to this host.
 Paste a log with the button press and the selected `identity_file` in an issue.
+
+**`Scan stopped: paper jam` after pressing Scan during a page**
+: Pressing **Scan** makes the scanner stop that page immediately, so the sheet can stay in the feeder.
+Remove it, then insert your sheets again. The app treats the stopped page as your stop, not as an
+error, and saves the pages it had already read.
 
 **Closing the lid does not save the PDF**
 : Same notification path as the button. Closing the lid also powers the scanner off; if the
