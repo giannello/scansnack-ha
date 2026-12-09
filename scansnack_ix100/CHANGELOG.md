@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.7 - 2026-12-09
+
+### Changed
+
+- Pressing **Scan** while a page is being scanned now aborts the whole batch: no PDF is written, not
+  even for pages that were scanned before that one. The scanner stops the page at once and can leave
+  its sheet in the feeder, so remove it before scanning again. Pressing **Scan** while the app waits
+  for the next sheet still finishes the batch and saves the pages.
+
 ## 0.1.6 - 2026-12-09
 
 ### Fixed

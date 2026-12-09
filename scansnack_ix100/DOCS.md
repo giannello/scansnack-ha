@@ -68,10 +68,13 @@ restart the app.
    already in the feeder before the app found the scanner is picked up on its own.
 3. Insert the next sheet within `page_wait` seconds. Repeat for as many pages as you need.
 4. Finish the batch in one of three ways:
-   - press **Scan** on the scanner once (also while a page is still being scanned; that page is
-     kept, but the scanner stops its transport, so remove the sheet if it stays in the feeder);
+   - press **Scan** between two sheets: the pages scanned so far are saved;
    - wait `page_wait` seconds without inserting a sheet;
    - close the scanner lid / switch the scanner off.
+
+   Pressing **Scan** while a page is still being scanned aborts the batch instead: the scanner stops
+   that page, no PDF is written (not even for earlier pages), and you should remove the sheet if it
+   stays in the feeder.
 5. The pages scanned so far are written as one PDF and the app returns to *Ready*.
 
 If a sheet is already in the feeder when the app connects to the scanner (for example you loaded it
@@ -144,8 +147,8 @@ Paste a log with the button press and the selected `identity_file` in an issue.
 
 **`Scan stopped: paper jam` after pressing Scan during a page**
 : Pressing **Scan** makes the scanner stop that page immediately, so the sheet can stay in the feeder.
-Remove it, then insert your sheets again. The app treats the stopped page as your stop, not as an
-error, and saves the pages it had already read.
+Remove it, then insert your sheets again. The app aborts that batch and saves no PDF, then logs
+`Scan button: batch aborted, nothing was saved.`
 
 **Closing the lid does not save the PDF**
 : Same notification path as the button. Closing the lid also powers the scanner off; if the
