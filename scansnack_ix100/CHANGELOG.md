@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.9 - 2026-12-09
+
+### Added
+
+- `poll_interval` option (default 30 seconds, range 1–3600) to control how often the app retries
+  discovery/connection while the scanner is off or unreachable.
+
 ## 0.1.8 - 2026-12-09
 
 ### Changed

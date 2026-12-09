@@ -4,7 +4,10 @@ set -e
 output_dir=$(bashio::config 'output_dir')
 mode=$(bashio::config 'mode')
 page_wait=$(bashio::config 'page_wait')
-poll_interval=$(bashio::config 'poll_interval')
+poll_interval=30
+if bashio::config.has_value 'poll_interval'; then
+  poll_interval=$(bashio::config 'poll_interval')
+fi
 identity_file=$(bashio::config 'identity_file')
 host_port=$(bashio::config 'host_port')
 

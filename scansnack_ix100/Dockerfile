@@ -7,7 +7,7 @@ SHELL ["/bin/ash", "-o", "pipefail", "-c"]
 # for that install; the package itself and its wheels are installed by pip.
 RUN apk add --no-cache git \
     && pip install --no-cache-dir \
-        "scansnap-bridge @ git+https://github.com/giannello/scansnack@2f5f8ca"
+        "scansnap-bridge @ git+https://github.com/giannello/scansnack@902fcea"
 
 COPY rootfs /
 
