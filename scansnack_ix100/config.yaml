@@ -1,5 +1,5 @@
 name: ScanSnack
-version: "0.2.0"
+version: "0.2.1"
 slug: scansnack_ix100
 description: Scan a Fujitsu ScanSnap iX100/iX500/iX1500 over Wi-Fi and save each batch as one PDF.
 url: https://github.com/giannello/scansnack-ha

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.1 - 2026-12-09
+
+### Changed
+
+- Pinned ScanSnack to the commit with the iX1500 discovery retry.
+
+### Fixed
+
+- The iX1500 batch mode now retries discovery with `poll_interval` while the scanner is off, like the
+  iX100 and iX500, instead of exiting when it is not found at startup.
+
 ## 0.2.0 - 2026-12-09
 
 ### Added
