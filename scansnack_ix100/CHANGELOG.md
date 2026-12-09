@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.8 - 2026-12-09
+
+### Changed
+
+- When the scanner is switched off or unreachable, the app logs it once and then stays quiet instead of
+  repeating the same message every few seconds. It logs again when the scanner is reachable.
+
 ## 0.1.7 - 2026-12-09
 
 ### Changed
