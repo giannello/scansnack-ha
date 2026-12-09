@@ -1,25 +1,43 @@
 configuration:
+  model:
+    name: Scanner model
+    description: ix100 (manual feed), ix500 or ix1500 (ADF, one PDF per Scan press). The iX500/iX1500 modes are experimental.
   output_dir:
     name: Output folder
     description: Folder for the PDFs. Keep it inside /share, /media, /config or /data.
   scanner_ip:
     name: Scanner IP address
-    description: Optional. Set this when automatic discovery does not find the iX100.
+    description: Optional. Set this when automatic discovery does not find the scanner.
   mode:
     name: Colour mode
-    description: auto keeps colour pages in colour and converts pages without colour to grayscale.
+    description: auto keeps colour pages in colour and converts pages without colour to grayscale (iX100); on the iX500/iX1500 auto means color.
+  dpi:
+    name: Resolution
+    description: iX500/iX1500 only. Scan resolution in dpi; the iX100 always scans at 300 dpi.
+  duplex:
+    name: Duplex
+    description: iX500/iX1500 only. Scan both sides; the iX100 is always simplex.
   page_wait:
     name: Page wait (seconds)
-    description: How long to wait for the next sheet before the batch is finished.
+    description: iX100 only. How long to wait for the next sheet before the batch is finished.
+  poll_interval:
+    name: Poll interval (seconds)
+    description: How long to wait between discovery/connection attempts while the scanner is off.
   identity_file:
     name: Identity file
     description: Paired-host identity from the computer that paired the scanner.
   host_id:
     name: Host ID
-    description: Optional. Paired host ID (hex) from ix100.json; written to the identity file when it is missing.
+    description: iX100 only. Optional. Paired host ID (hex) from ix100.json; written to the identity file when it is missing.
   host_mac:
     name: Host MAC address
-    description: Optional. Paired host MAC (hex) from ix100.json; the auth key is derived from it.
+    description: iX100 only. Optional. Paired host MAC (hex) from ix100.json; the auth key is derived from it.
   host_port:
     name: Host UDP port
-    description: UDP port for scanner notifications, from ix100.json (55265 when absent).
+    description: iX100 only. UDP port for scanner notifications, from ix100.json (55265 when absent).
+  password:
+    name: Wi-Fi password
+    description: iX500 only. Scanner Wi-Fi password (default is the last four digits of the serial).
+  profile_id:
+    name: Profile ID
+    description: iX1500 only. Optional. Profile to select before scanning; leave empty to let the app choose.

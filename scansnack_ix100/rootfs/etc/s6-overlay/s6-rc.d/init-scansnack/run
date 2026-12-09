@@ -1,10 +1,18 @@
 #!/command/with-contenv bashio
 set -e
 
+model=$(bashio::config 'model')
 output_dir=$(bashio::config 'output_dir')
 identity_file=$(bashio::config 'identity_file')
+if [ -z "${identity_file}" ]; then
+  case "${model}" in
+    ix500) identity_file="/config/ix500.json" ;;
+    ix1500) identity_file="/config/identity.json" ;;
+    *) identity_file="/config/ix100.json" ;;
+  esac
+fi
 
-bashio::log.info "ScanSnack iX100 $(bashio::app.version)"
+bashio::log.info "ScanSnack $(bashio::app.version) (model: ${model})"
 bashio::log.info "Output folder: ${output_dir}"
 
 if [[ "${output_dir}" != /share/* && "${output_dir}" != /media/* && "${output_dir}" != /config/* && "${output_dir}" != /data/* ]]; then

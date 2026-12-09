@@ -1,7 +1,7 @@
-name: ScanSnack iX100
-version: "0.1.9"
+name: ScanSnack
+version: "0.2.0"
 slug: scansnack_ix100
-description: Scan a Fujitsu ScanSnap iX100 over Wi-Fi and save each manually fed batch as one PDF.
+description: Scan a Fujitsu ScanSnap iX100/iX500/iX1500 over Wi-Fi and save each batch as one PDF.
 url: https://github.com/giannello/scansnack-ha
 arch:
   - aarch64
@@ -21,22 +21,32 @@ map:
   - type: app_config
     read_only: false
 options:
+  model: ix100
   output_dir: /share/scans
   scanner_ip: ""
   mode: auto
+  dpi: 300
+  duplex: false
   page_wait: 20
   poll_interval: 30
-  identity_file: /config/ix100.json
+  identity_file: ""
   host_id: ""
   host_mac: ""
   host_port: 55265
+  password: ""
+  profile_id: ""
 schema:
+  model: list(ix100|ix500|ix1500)
   output_dir: str
   scanner_ip: str?
   mode: list(auto|color|gray)
+  dpi: list(150|200|300|600)
+  duplex: bool
   page_wait: int(1,600)
   poll_interval: int(1,3600)
-  identity_file: str
+  identity_file: str?
   host_id: str?
   host_mac: str?
   host_port: port
+  password: password?
+  profile_id: str?

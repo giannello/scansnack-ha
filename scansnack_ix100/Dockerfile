@@ -3,11 +3,11 @@ FROM ${BUILD_FROM}
 
 SHELL ["/bin/ash", "-o", "pipefail", "-c"]
 
-# ScanSnack is installed from the pinned commit that was validated on the iX100. git is only needed
+# ScanSnack is installed from the pinned commit (iX100 validated, iX500/iX1500 experimental). git is only needed
 # for that install; the package itself and its wheels are installed by pip.
 RUN apk add --no-cache git \
     && pip install --no-cache-dir \
-        "scansnap-bridge @ git+https://github.com/giannello/scansnack@902fcea"
+        "scansnap-bridge @ git+https://github.com/giannello/scansnack@9cb620b"
 
 COPY rootfs /
 

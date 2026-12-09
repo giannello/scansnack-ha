@@ -68,8 +68,8 @@ jobs:
             latest
           labels: |
             io.hass.type=app
-            io.hass.name=ScanSnack iX100
-            io.hass.description=Scan a Fujitsu ScanSnap iX100 over Wi-Fi and save each batch as one PDF
+            io.hass.name=ScanSnack
+            io.hass.description=Scan a Fujitsu ScanSnap iX100/iX500/iX1500 over Wi-Fi and save each batch as one PDF
             io.hass.url=https://github.com/giannello/scansnack-ha
           push: true
           skip-existing: ${{ needs.prepare.outputs.version }}

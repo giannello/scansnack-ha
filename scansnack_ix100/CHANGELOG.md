@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.2.0 - 2026-12-09
+
+### Added
+
+- The app can now drive an **iX500** or **iX1500** as well as an iX100. Choose the model with the new
+  `model` option (default `ix100`). On the iX500/iX1500 the app writes one PDF per **Scan** press and
+  drains the whole feeder in that job.
+- New options `dpi` and `duplex` for the iX500/iX1500, `password` for an iX500, and `profile_id` for an
+  iX1500.
+- The iX500/iX1500 batch modes are experimental until they are validated on real hardware.
+
+### Changed
+
+- The app is now called **ScanSnack** (the internal slug stays `scansnack_ix100` so existing installs
+  keep working). `mode: auto` behaves as `color` on the iX500/iX1500, because those models have no
+  per-page colour detection in this batch mode.
+
 ## 0.1.9 - 2026-12-09
 
 ### Added

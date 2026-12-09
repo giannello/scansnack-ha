@@ -3,7 +3,7 @@
 # A clean exit is a normal stop; S6 then leaves the service alone. A crash stops the container so
 # that the Supervisor sees it and can restart the app.
 if [[ "${1}" -ne 0 ]] && [[ "${1}" -ne 256 ]]; then
-  bashio::log.error "ScanSnack iX100 exited with code ${1}."
+  bashio::log.error "ScanSnack exited with code ${1}."
   echo "${1}" > /run/s6-linux-init-container-results/exitcode
   exec /run/s6/basedir/bin/halt
 fi

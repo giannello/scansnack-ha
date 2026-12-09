@@ -1,6 +1,7 @@
 #!/command/with-contenv bashio
 set -e
 
+model=$(bashio::config 'model')
 output_dir=$(bashio::config 'output_dir')
 mode=$(bashio::config 'mode')
 page_wait=$(bashio::config 'page_wait')
@@ -8,22 +9,72 @@ poll_interval=30
 if bashio::config.has_value 'poll_interval'; then
   poll_interval=$(bashio::config 'poll_interval')
 fi
+dpi=300
+if bashio::config.has_value 'dpi'; then
+  dpi=$(bashio::config 'dpi')
+fi
+
 identity_file=$(bashio::config 'identity_file')
-host_port=$(bashio::config 'host_port')
+if [ -z "${identity_file}" ]; then
+  case "${model}" in
+    ix100) identity_file="/config/ix100.json" ;;
+    ix500) identity_file="/config/ix500.json" ;;
+    ix1500) identity_file="/config/identity.json" ;;
+    *) identity_file="/config/ix100.json" ;;
+  esac
+fi
 
 global=(--identity "${identity_file}")
 if bashio::config.has_value 'scanner_ip'; then
   global+=(--ip "$(bashio::config 'scanner_ip')")
 fi
 
-watch=(watch --out "${output_dir}" --mode "${mode}" --page-wait "${page_wait}" --poll-interval "${poll_interval}" --require-identity)
-if bashio::config.has_value 'host_id'; then
-  watch+=(--host-id "$(bashio::config 'host_id')")
+# iX500/iX1500 watch CLIs accept gray|color (no auto); auto means color.
+scan_mode="${mode}"
+if [ "${scan_mode}" = "auto" ]; then
+  scan_mode="color"
 fi
-if bashio::config.has_value 'host_mac'; then
-  watch+=(--host-mac "$(bashio::config 'host_mac')")
-fi
-watch+=(--host-port "${host_port}")
 
-bashio::log.info "Starting watch mode; insert a sheet or press Scan."
-exec scansnap ix100 "${global[@]}" "${watch[@]}"
+case "${model}" in
+  ix100)
+    host_port=$(bashio::config 'host_port')
+    watch=(watch --out "${output_dir}" --mode "${mode}" --page-wait "${page_wait}" --poll-interval "${poll_interval}" --require-identity)
+    if bashio::config.has_value 'host_id'; then
+      watch+=(--host-id "$(bashio::config 'host_id')")
+    fi
+    if bashio::config.has_value 'host_mac'; then
+      watch+=(--host-mac "$(bashio::config 'host_mac')")
+    fi
+    watch+=(--host-port "${host_port}")
+    bashio::log.info "Starting iX100 watch mode; insert a sheet or press Scan."
+    exec scansnap ix100 "${global[@]}" "${watch[@]}"
+    ;;
+  ix500)
+    watch=(watch --out "${output_dir}" --mode "${scan_mode}" --dpi "${dpi}" --poll-interval "${poll_interval}")
+    if bashio::config.true 'duplex'; then
+      : # default is duplex
+    else
+      watch+=(--simplex)
+    fi
+    if bashio::config.has_value 'password'; then
+      global+=(--password "$(bashio::config 'password')")
+    fi
+    bashio::log.info "Starting iX500 watch mode; press Scan on the scanner (experimental)."
+    exec scansnap ix500 "${global[@]}" "${watch[@]}"
+    ;;
+  ix1500)
+    watch=(watch --out "${output_dir}" --mode "${scan_mode}" --dpi "${dpi}" --poll-interval "${poll_interval}")
+    if bashio::config.true 'duplex'; then
+      watch+=(--duplex)
+    fi
+    if bashio::config.has_value 'profile_id'; then
+      watch+=(--profile-id "$(bashio::config 'profile_id')")
+    fi
+    bashio::log.info "Starting iX1500 watch mode; press Scan on the scanner (experimental)."
+    exec scansnap "${global[@]}" "${watch[@]}"
+    ;;
+  *)
+    bashio::log.error "Unsupported model: ${model}"
+    exit 1
+    ;;
+esac
